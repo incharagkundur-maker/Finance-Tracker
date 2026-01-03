@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Tracker - Charts</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="charts-page">
+  <nav class="nav">
+    <h1><a href="index.html" style="color:inherit;text-decoration:none;">Finance Tracker</a></h1>
+    <div><a href="tracker.html" class="btn small ghost">Back to Dashboard</a></div>
+  </nav>
+
+  <section class="controls">
+    <div class="filter-row">
+      <label>View:
+        <select id="chartFilter">
+          <option value="day">Day</option>
+          <option value="week">Week</option>
+          <option value="month" selected>Month</option>
+          <option value="all">All</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="mini-charts" style="margin-top:10px;">
+    <div class="chart-card" style="width:480px;height:420px;">
+      <h3 class="chart-title" style="text-align:center;color:#ddd">Trend</h3>
+      <canvas id="trendChart"></canvas>
+    </div>
+    <div class="chart-card" style="width:360px;height:420px;">
+      <h3 class="chart-title" style="text-align:center;color:#ddd">Expense Gauge</h3>
+      <canvas id="breakdownChart"></canvas>
+    </div>
+  </section>
+
+  <footer>© 2025 Finance Tracker</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

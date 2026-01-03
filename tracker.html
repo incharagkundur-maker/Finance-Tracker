@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Finance Tracker - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard with-sidebar">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><a href="index.html">Finance Tracker</a></div>
+    <nav class="sidebar-nav">
+      <a href="index.html">Home</a>
+      <a href="#transactions" class="active">Transactions</a>
+      <a href="charts.html">View Charts</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+  <nav class="nav">
+    <h1><a href="index.html" style="color:inherit;text-decoration:none;">Dashboard</a></h1>
+    <div><a href="charts.html" class="btn small ghost">View Charts</a></div>
+  </nav>
+
+  <section class="summary">
+    <div class="card"><h3>Total Balance</h3><p id="balance">₹0</p></div>
+    <div class="card"><h3>Total Income</h3><p id="income">₹0</p></div>
+    <div class="card"><h3>Total Expense</h3><p id="expense">₹0</p></div>
+  </section>
+
+  <section class="controls">
+    <div class="filter-row">
+      <label>View:
+        <select id="viewFilter">
+          <option value="day">Day</option>
+          <option value="week">Week</option>
+          <option value="month" selected>Month</option>
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>Select date:
+        <input type="date" id="selectedDate" />
+      </label>
+      <button id="todayBtn" class="small">Today</button>
+      <button id="refreshBtn" class="small ghost">Refresh</button>
+    </div>
+  </section>
+
+  <section class="transaction-form" id="transactions">
+    <h2>Add Transaction</h2>
+    <input type="text" id="desc" placeholder="Description (e.g. Food, Salary, EMI Rent)" />
+    <input type="number" id="amount" placeholder="Amount (₹)" />
+    <select id="type">
+      <option value="expense">Expense</option>
+      <option value="income">Income</option>
+    </select>
+    <input type="date" id="txDate" />
+    <input type="text" id="category" placeholder="Category (optional)" />
+    <label class="recurring-row">
+      <input type="checkbox" id="recurring" /> Recurring monthly
+      <input type="date" id="nextDue" class="next-due" />
+    </label>
+    <textarea id="notes" placeholder="Notes (optional)"></textarea>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:10px;">
+      <button id="add" class="btn">Add Transaction</button>
+      <button id="addRecurringNow" class="btn ghost">Add Recurring Payment</button>
+    </div>
+  </section>
+
+  <section class="due-section">
+    <h2>Due this month (Recurring / EMI)</h2>
+    <ul id="dueList" class="due-list"></ul>
+  </section>
+
+  <section class="transactions">
+    <h2>Transactions</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <footer>© 2025 Finance Tracker — data stored locally</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
